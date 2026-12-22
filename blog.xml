@@ -7,8 +7,8 @@
 <channel>
 <title>Uppsala Transgender  
  Health Research Group</title>
-<link>https://gkaramanis.github.io/papadopoulos-lab.github.io/blog.html</link>
-<atom:link href="https://gkaramanis.github.io/papadopoulos-lab.github.io/blog.xml" rel="self" type="application/rss+xml"/>
+<link>https://uppsalatransresearch.se/blog.html</link>
+<atom:link href="https://uppsalatransresearch.se/blog.xml" rel="self" type="application/rss+xml"/>
 <description>A collection of thoughts.
 </description>
 <generator>quarto-1.11.10</generator>
@@ -16,7 +16,7 @@
 <item>
   <title>Stability After Legal Gender Change Among Adults With Gender Dysphoria</title>
   <dc:creator>Kristen D. Clark</dc:creator>
-  <link>https://gkaramanis.github.io/papadopoulos-lab.github.io/post/2025-09-02-stability-legal-gender-change/</link>
+  <link>https://uppsalatransresearch.se/post/2025-09-02-stability-legal-gender-change/</link>
   <description><![CDATA[ 
 
 
@@ -88,13 +88,13 @@
 </section>
 
  ]]></description>
-  <guid>https://gkaramanis.github.io/papadopoulos-lab.github.io/post/2025-09-02-stability-legal-gender-change/</guid>
+  <guid>https://uppsalatransresearch.se/post/2025-09-02-stability-legal-gender-change/</guid>
   <pubDate>Tue, 02 Sep 2025 00:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Sparse Inference</title>
   <dc:creator>Richard Aubrey White</dc:creator>
-  <link>https://gkaramanis.github.io/papadopoulos-lab.github.io/post/2023-04-14-sparse-inference/sparse-inference.html</link>
+  <link>https://uppsalatransresearch.se/post/2023-04-14-sparse-inference/sparse-inference.html</link>
   <description><![CDATA[ 
 
 
@@ -663,13 +663,13 @@ Makowski, Dominique, Matthew S Ben-Shachar, and Daniel Lüdecke. 2019. <span>“
 Tibshirani, Robert. 1996. <span>“Regression Shrinkage and Selection via the Lasso.”</span> <em>Journal of the Royal Statistical Society. Series B (Methodological)</em> 58 (1): 267–88. <a href="http://www.jstor.org/stable/2346178">http://www.jstor.org/stable/2346178</a>.
 </div>
 </div></section></div> ]]></description>
-  <guid>https://gkaramanis.github.io/papadopoulos-lab.github.io/post/2023-04-14-sparse-inference/sparse-inference.html</guid>
+  <guid>https://uppsalatransresearch.se/post/2023-04-14-sparse-inference/sparse-inference.html</guid>
   <pubDate>Fri, 14 Apr 2023 00:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Sampling Bias</title>
   <dc:creator>Richard Aubrey White</dc:creator>
-  <link>https://gkaramanis.github.io/papadopoulos-lab.github.io/post/2023-02-23-sampling-bias/sampling-bias.html</link>
+  <link>https://uppsalatransresearch.se/post/2023-02-23-sampling-bias/sampling-bias.html</link>
   <description><![CDATA[ 
 
 
@@ -1199,7 +1199,7 @@ F-statistic:  6152 on 4 and 4995 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 
  ]]></description>
-  <guid>https://gkaramanis.github.io/papadopoulos-lab.github.io/post/2023-02-23-sampling-bias/sampling-bias.html</guid>
+  <guid>https://uppsalatransresearch.se/post/2023-02-23-sampling-bias/sampling-bias.html</guid>
   <pubDate>Thu, 23 Feb 2023 00:00:00 GMT</pubDate>
 </item>
 </channel>
