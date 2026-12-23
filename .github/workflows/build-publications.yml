@@ -33,10 +33,13 @@ jobs:
         with:
           use-public-rspm: true
 
-      - name: Install R packages
-        run: |
-          Rscript -e "install.packages('pak', repos = 'https://r-lib.github.io/p/pak/stable/')"
-          Rscript -e "pak::pak(c('RefManageR', 'gh', 'glue'))"
+      # Caches the installed library, so only the first run pays to build it
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::RefManageR
+            any::gh
+            any::glue
 
       - name: Build publications.bib
         env:
