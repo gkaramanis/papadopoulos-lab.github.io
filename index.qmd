@@ -17,12 +17,8 @@ Our research focuses on several key areas within transgender health:
 :::
 
 ::: {.research-area}
-**Epidemiological research**\
-We conduct large-scale population studies using Swedish health registries to investigate prevalence, incidence, and health outcomes in transgender populations. Our work contributes to the global understanding of transgender health through rigorous epidemiological methods.
-:::
-::: {.research-area}
-**Registry-based studies**\
-Leveraging Sweden's comprehensive healthcare registries, we examine long-term health trajectories, treatment outcomes, and healthcare utilization patterns among transgender individuals. Our research helps inform evidence-based clinical guidelines and policy decisions.
+**Registry-based epidemiology**\
+Using Sweden's comprehensive healthcare registries, we conduct large-scale population studies of prevalence, incidence, long-term health trajectories, treatment outcomes, and healthcare utilization among transgender individuals. Our research helps inform evidence-based clinical guidelines and policy decisions.
 :::
 ::: {.research-area}
 **Methodological innovation**\

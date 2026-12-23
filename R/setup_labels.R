@@ -8,8 +8,14 @@
 
 library(gh)
 
-OWNER <- "gkaramanis"
-REPO  <- "papadopoulos-lab.github.io"
+# GitHub Actions sets GITHUB_REPOSITORY to "owner/repo", so the script follows
+# the repository if it moves. The fallback serves runs outside Actions.
+slug  <- strsplit(
+  Sys.getenv("GITHUB_REPOSITORY", "gkaramanis/papadopoulos-lab.github.io"),
+  "/", fixed = TRUE
+)[[1]]
+OWNER <- slug[1]
+REPO  <- slug[2]
 
 labels <- list(
   list(
