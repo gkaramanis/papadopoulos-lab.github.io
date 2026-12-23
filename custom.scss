@@ -63,6 +63,31 @@ body {
   font-weight: 700;
 }
 
+// Phones: the logo and the two-line title need about 380px, but only about
+// 230px is left between the menu button and search. Shrink both with the
+// screen width so the whole name fits from 320px up, and stop the logo link
+// from being squeezed (it clipped the R of UTHR).
+@media (max-width: 575.98px) {
+  .navbar-brand-container {
+    max-width: calc(100% - 88px) !important;
+  }
+
+  .navbar-brand {
+    flex-shrink: 0;
+    overflow: visible !important;
+    margin-right: 0.4rem !important;
+  }
+
+  .navbar-brand img {
+    max-height: min(30px, 7.5vw) !important;
+  }
+
+  .navbar-title {
+    font-size: clamp(12px, 3.9vw, 15px);
+    line-height: 1.15;
+  }
+}
+
 .navbar .nav-link.active {
   color: var(--brand-purple-black) !important;
   text-decoration: underline;
