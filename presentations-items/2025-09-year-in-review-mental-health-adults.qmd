@@ -11,4 +11,5 @@ categories: ["EPATH", "Invited lecture"]
 **Type:** Invited lecture  
 **Authors:** Fotios Papadopoulos  
 
-Materials: not yet available.
+Materials: [slides (PDF)](https://epath.eu/wp-content/uploads/2025/09/Fotis_Papadopoulos_MH_Adults.pdf).
+Abstract in the [conference book of abstracts](https://epath.eu/wp-content/uploads/2025/10/Abstract_booklet_10-10-2025.pdf).

@@ -12,3 +12,4 @@ categories: ["5th EPATH conference", "Talk"]
 **Authors:** Malin Indremo, Gunnar Brandén, Cecilia Dhejne, Maria Halldin, Alkistis Skalkidou, Kyriaki Kosidou, Fotios Papadopoulos  
 
 Materials: not yet available.
+Abstract in the [conference book of abstracts](https://epath.eu/wp-content/uploads/2023/04/Abstract-book-2023.docx).

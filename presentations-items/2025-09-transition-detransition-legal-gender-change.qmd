@@ -12,3 +12,4 @@ categories: ["6th EPATH conference", "Talk"]
 **Authors:** Kristen Clark, Richard White, Georgios Karamanis, Malin Indremo, Fatih Özel, Alkistis Skalkidou, Thomas Frisell, Fotios Papadopoulos  
 
 Materials: not yet available.
+Abstract in the [conference book of abstracts](https://epath.eu/wp-content/uploads/2025/10/Abstract_booklet_10-10-2025.pdf).

@@ -12,3 +12,4 @@ categories: ["6th EPATH conference", "Talk"]
 **Authors:** Malin Indremo, Alexander Engberg, Richard White, Thomas Frisell, Johan Isaksson, Alkistis Skalkidou, Fotios Papadopoulos  
 
 Materials: not yet available.
+Abstract in the [conference book of abstracts](https://epath.eu/wp-content/uploads/2025/10/Abstract_booklet_10-10-2025.pdf).
