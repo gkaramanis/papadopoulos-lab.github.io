@@ -1,5 +1,9 @@
 /*-- scss:defaults --*/
 
+// Navbar colors: tell Quarto the bar is white so the toggler icon is drawn dark
+$navbar-bg: #ffffff;
+$navbar-fg: #1f2d3d;
+
 // Bootstrap font size overrides
 $font-size-root: 18px;
 $h1-font-size: 2.5rem;
