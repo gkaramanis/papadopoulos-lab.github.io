@@ -18,7 +18,7 @@ That URL is temporary. A custom domain, `uppsalatransresearch.se`, is registered
 
 ## Publications pipeline
 
-New publications are fetched monthly from ORCID and opened as GitHub issues labelled `publication: pending`. Team members review and relabel issues as `publication: approved` or `publication: rejected`. Approved issues are resolved via CrossRef and written to `publications.bib`, which the site renders from.
+New publications are fetched monthly from ORCID and opened as GitHub issues labelled `publication: pending`. Team members review and relabel issues as `publication: approved` or `publication: rejected`. Approved issues that `publications.bib` does not hold yet are resolved via CrossRef and appended to it, and the site renders from that file. Entries already in the file are never rewritten, so hand edits stay. To take a paper off the site, delete its entry and relabel its issue as rejected, otherwise the next build adds it back.
 
 - **Fetch:** `Rscript R/fetch_publications.R` (or trigger the GitHub Actions workflow manually)
 - **Build:** `Rscript R/build_bib.R` (runs automatically when a publication issue is labelled)
