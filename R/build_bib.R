@@ -1,8 +1,9 @@
 # build_bib.R
 #
-# Reads all GitHub issues labelled "publication: approved", resolves their
-# DOIs via CrossRef, and writes publications.bib. Run this after approving
-# issues in GitHub, then re-render the site locally.
+# Reads all GitHub issues labelled "publication: approved", resolves the DOIs
+# that publications.bib does not hold yet via CrossRef, and appends them.
+# Entries already in the file are never rewritten, so hand edits stay as they
+# are and each run only looks up what is new.
 #
 # Run: Rscript R/build_bib.R
 # Requires: GITHUB_TOKEN in environment
@@ -45,16 +46,61 @@ dois <- vapply(issues, function(i) {
   if (length(m) == 0) NA_character_ else m
 }, character(1))
 
-dois <- unique(dois[!is.na(dois)])
+normalize_doi <- function(doi) {
+  tolower(sub("^https?://(dx\\.)?doi\\.org/", "", trimws(doi)))
+}
+
+dois <- unique(normalize_doi(dois[!is.na(dois)]))
 
 if (length(dois) == 0) {
   message("No approved issues found — publications.bib not updated.")
   quit(status = 0)
 }
 
-message(glue("Resolving {length(dois)} unique DOIs via CrossRef..."))
+# ── Read existing publications.bib ────────────────────────────────────────────
 
-# ── Resolve DOIs ──────────────────────────────────────────────────────────────
+extract_doi_from_entry <- function(e) {
+  doi <- tryCatch(as.character(e$doi), error = function(x) NA_character_)
+  if (is.null(doi) || length(doi) == 0) return(NA_character_)
+  normalize_doi(doi)
+}
+
+# Some hand-added entries carry no DOI field, so titles are compared too.
+extract_title_from_entry <- function(e) {
+  ti <- tryCatch(as.character(e$title), error = function(x) NA_character_)
+  if (is.null(ti) || length(ti) == 0) return(NA_character_)
+  ti <- tolower(trimws(ti))
+  gsub("[^a-z0-9]+", " ", ti)
+}
+
+seen_doi   <- character(0)
+seen_title <- character(0)
+seen_key   <- character(0)
+
+if (file.exists(OUTFILE) && file.size(OUTFILE) > 0) {
+  # A file that cannot be read stops the run. Appending to it blind would
+  # duplicate every entry.
+  existing <- tryCatch(
+    RefManageR::ReadBib(OUTFILE, check = FALSE),
+    error = function(e) stop(glue("Could not read existing {OUTFILE}: {e$message}"))
+  )
+  idx        <- seq_along(existing)
+  seen_doi   <- vapply(idx, function(i) extract_doi_from_entry(existing[i]), character(1))
+  seen_title <- vapply(idx, function(i) extract_title_from_entry(existing[i]), character(1))
+  seen_key   <- names(existing)
+  message(glue("{length(existing)} entries already in {OUTFILE}."))
+}
+
+# ── Resolve the DOIs that are not in the file yet ─────────────────────────────
+
+dois <- setdiff(dois, seen_doi)
+
+if (length(dois) == 0) {
+  message("Every approved DOI is already in publications.bib. Nothing to add.")
+  quit(status = 0)
+}
+
+message(glue("Resolving {length(dois)} new DOI(s) via CrossRef..."))
 
 entries <- list()
 failed  <- character(0)
@@ -68,12 +114,31 @@ for (doi in dois) {
     NULL
   })
 
-  if (!is.null(bib) && length(bib) > 0) {
-    # Append the BibEntry itself. Using c(entries, bib) would strip its class
-    # and splice its fields into the list, which then breaks WriteBib.
-    entries[[length(entries) + 1]] <- bib
-  } else {
+  if (is.null(bib) || length(bib) == 0) {
     failed <- c(failed, doi)
+  } else {
+    d <- extract_doi_from_entry(bib)
+    t <- extract_title_from_entry(bib)
+    has_d <- !is.na(d) && nzchar(d)
+    has_t <- !is.na(t) && nzchar(t)
+
+    # The same paper can sit under a second DOI (a preprint, say), or in the
+    # file without a DOI field, so the title is checked as well.
+    if ((has_d && d %in% seen_doi) || (has_t && t %in% seen_title)) {
+      message("    already in the file under another DOI or by title, skipped")
+    } else {
+      # Keys must stay unique across the whole file
+      key <- make.unique(c(seen_key, names(bib)), sep = "_")
+      names(bib) <- key[length(key)]
+
+      # Append the BibEntry itself. Using c(entries, bib) would strip its
+      # class and splice its fields into the list, which then breaks WriteBib.
+      entries[[length(entries) + 1]] <- bib
+
+      seen_key <- key
+      if (has_d) seen_doi   <- c(seen_doi, d)
+      if (has_t) seen_title <- c(seen_title, t)
+    }
   }
 
   Sys.sleep(0.5)
@@ -87,22 +152,10 @@ if (length(failed) > 0) {
   message("Add these manually to publications.bib if needed.")
 }
 
-# ── Merge with existing publications.bib ─────────────────────────────────────
-
-existing <- if (file.exists(OUTFILE)) {
-  tryCatch(
-    RefManageR::ReadBib(OUTFILE, check = FALSE),
-    error = function(e) {
-      message(glue("Could not read existing {OUTFILE}: {e$message}"))
-      NULL
-    }
-  )
-} else NULL
-
-# ── Combine new entries into a BibEntry object ────────────────────────────────
+# ── Append the new entries ────────────────────────────────────────────────────
 
 if (length(entries) == 0) {
-  message("No entries resolved — publications.bib not updated.")
+  message("No new entries to add. publications.bib not changed.")
   quit(status = 0)
 }
 
@@ -113,68 +166,15 @@ if (!inherits(new_bib, "BibEntry")) {
        paste(class(new_bib), collapse = "/"))
 }
 
-# ── Merge with existing publications.bib ─────────────────────────────────────
+tmp <- tempfile(fileext = ".bib")
+RefManageR::WriteBib(new_bib, file = tmp, verbose = FALSE)
+new_text <- readLines(tmp, encoding = "UTF-8")
 
-if (!is.null(existing) && length(existing) > 0) {
-  message(glue("Merging with {length(existing)} existing entries in {OUTFILE}."))
-  # Existing entries first, so hand-curated ones (local PDF links, corrected
-  # metadata) win over a freshly resolved copy of the same paper.
-  all_bib <- c(existing, new_bib)
-} else {
-  all_bib <- new_bib
-}
+# CrossRef sends apostrophes as {\textquoteright}, which the site's bib reader
+# cannot parse. It cuts the name off there, so O'Brien prints as O.
+new_text <- gsub("{\\textquoteright}", "'", new_text, fixed = TRUE)
 
-# ── Deduplicate by DOI ────────────────────────────────────────────────────────
-
-extract_doi_from_entry <- function(e) {
-  doi <- tryCatch(as.character(e$doi), error = function(x) NA_character_)
-  if (is.null(doi) || length(doi) == 0) return(NA_character_)
-  tolower(sub("^https?://doi\\.org/", "", trimws(doi)))
-}
-
-# Some hand-added entries carry no DOI field, so fall back to the title.
-# Without this they reappear as duplicates every time the pipeline runs.
-extract_title_from_entry <- function(e) {
-  ti <- tryCatch(as.character(e$title), error = function(x) NA_character_)
-  if (is.null(ti) || length(ti) == 0) return(NA_character_)
-  ti <- tolower(trimws(ti))
-  gsub("[^a-z0-9]+", " ", ti)
-}
-
-# An entry is a duplicate if either its DOI or its title has been seen. Both
-# checks are needed: hand-added entries may lack a DOI, so a resolved copy of
-# the same paper would otherwise slip through as a separate entry.
-entry_dois   <- vapply(seq_along(all_bib), function(i) extract_doi_from_entry(all_bib[i]), character(1))
-entry_titles <- vapply(seq_along(all_bib), function(i) extract_title_from_entry(all_bib[i]), character(1))
-
-seen_doi   <- character(0)
-seen_title <- character(0)
-keep       <- integer(0)
-
-for (i in seq_along(all_bib)) {
-  d <- entry_dois[i]
-  t <- entry_titles[i]
-  has_d <- !is.na(d) && nzchar(d)
-  has_t <- !is.na(t) && nzchar(t)
-
-  if ((has_d && d %in% seen_doi) || (has_t && t %in% seen_title)) next
-
-  keep <- c(keep, i)
-  if (has_d) seen_doi   <- c(seen_doi, d)
-  if (has_t) seen_title <- c(seen_title, t)
-}
-
-all_bib <- all_bib[keep]
-
-message(glue("{length(all_bib)} total entries after deduplication."))
-
-# ── Write bib ─────────────────────────────────────────────────────────────────
-
-if (!inherits(all_bib, "BibEntry")) {
-  stop("Refusing to write: all_bib is ", paste(class(all_bib), collapse = "/"),
-       ", not a BibEntry")
-}
-
-RefManageR::WriteBib(all_bib, file = OUTFILE, verbose = FALSE)
-message(glue("\nWritten {length(all_bib)} entries to {OUTFILE}."))
-message("Re-render the site locally to publish the updated list.")
+con <- file(OUTFILE, open = "a", encoding = "UTF-8")
+writeLines(c("", new_text), con)
+close(con)
+message(glue("\nAppended {length(new_bib)} entries to {OUTFILE}."))
