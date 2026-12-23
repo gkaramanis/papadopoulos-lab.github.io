@@ -11,6 +11,5 @@ categories: ["4th EPATH conference", "Talk"]
 **Type:** Talk  
 **Authors:** Indremo M, Jodensvi AC, Arinell H, Isaksson J, Papadopoulos FC  
 
-Materials: not yet available.
 
 Abstract in the [conference book of abstracts](https://epath.eu/wp-content/uploads/2021/08/FINAL-EPATH2021.pdf).

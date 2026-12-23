@@ -11,5 +11,4 @@ categories: ["6th EPATH conference", "Talk"]
 **Type:** Talk  
 **Authors:** Georgios Karamanis, Alkistis Skalkidou, Sara Sylvén, Thomas Frisell, Kristen Clark, Fotios Papadopoulos, Richard White, Vide Gotby  
 
-Materials: not yet available.
 Abstract in the [conference book of abstracts](https://epath.eu/wp-content/uploads/2025/10/Abstract_booklet_10-10-2025.pdf).

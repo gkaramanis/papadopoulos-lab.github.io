@@ -11,6 +11,5 @@ categories: ["3rd EPATH Conference", "Talk"]
 **Type:** Talk  
 **Authors:** Rasmusson L, Beckman U, Fazekas A, Frisén L, Sandström L, Thelin N, Skalkidou A, Papadopoulos FC  
 
-Materials: not yet available.
 
 Abstract in the [conference book of abstracts](https://epath.eu/wp-content/uploads/2019/04/Boof-of-abstracts-EPATH2019.pdf).

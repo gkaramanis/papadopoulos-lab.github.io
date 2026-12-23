@@ -11,5 +11,4 @@ categories: ["15th SFTH conference", "Talk"]
 **Type:** Talk  
 **Authors:** Indremo M, Brandén G, Dhejne C, Halldin M, Skalkidou A, Kosidou K, Papadopoulos FC  
 
-Materials: not yet available.
 Also presented at the 5th EPATH conference in 2023. Abstract in that conference's [book of abstracts](https://epath.eu/wp-content/uploads/2023/04/Abstract-book-2023.docx).
