@@ -13,9 +13,18 @@ jobs:
       startsWith(github.event.label.name, 'publication:')
 
     runs-on: ubuntu-latest
+
+    # One build at a time, so several labels added at once cannot collide on
+    # push. A waiting run is replaced by a newer one, which is safe because
+    # every run rebuilds from all approved issues.
+    concurrency:
+      group: build-publications
+      cancel-in-progress: false
+
     permissions:
       contents: write  # needed to commit publications.bib
       issues: read
+      actions: write   # needed to start the site render
 
     steps:
       - uses: actions/checkout@v4
@@ -35,9 +44,23 @@ jobs:
         run: Rscript R/build_bib.R
 
       - name: Commit updated publications.bib
+        id: commit
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add publications.bib
-          git diff --staged --quiet || git commit -m "Update publications.bib"   # no [skip ci]: the commit must trigger a re-render
-          git push
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update publications.bib"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A push made with GITHUB_TOKEN does not start other workflows, so the
+      # render is started here.
+      - name: Render the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run render-site.yml --repo "${{ github.repository }}" --ref main
