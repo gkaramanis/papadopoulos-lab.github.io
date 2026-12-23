@@ -7,6 +7,8 @@ listing:
   type: grid
   grid-columns: 2
   sort: "date desc"
+  # No image field: the talks have no pictures, so the cards carry none
+  fields: [title, description, date]
   filter-ui: false
 ---
 Talks, posters and invited lectures by members of the group.
