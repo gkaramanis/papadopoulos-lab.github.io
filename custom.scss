@@ -336,6 +336,11 @@ h2 {
     margin-bottom: 0.7em;
   }
 
+  // Solid color circle for members without a photo
+  .profile-swatch {
+    display: inline-block;
+  }
+
   .profile-title {
     font-weight: 600;
     margin-bottom: 0.25rem;
